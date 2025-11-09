@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Analysis {
+  id            String   @id @default(cuid())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt @default(now())
+  schoolName    String
+  municipality  String?
+  state         String?
+  targetRow     Json
+  top5          Json?
+  plan          Json?
+  diagnose      Json?
+  impact        Json?
+  finance       Json?
+
+  // novos campos de controle
+  status        AnalysisStatus @default(processing)
+  startedAt     DateTime       @default(now())
+  finishedAt    DateTime?
+  errorMessage  String?
+}
+
+enum AnalysisStatus {
+  pending
+  processing
+  completed
+  failed
+}
